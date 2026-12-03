@@ -1,0 +1,5 @@
+Decision: el problema era que el ViewModel guardaba una copia del robot en detail y el repo guardaba lo que venia de la API sin chequear nada. Lo cambie para que el estado guarde la lista completa (all), el id seleccionado (selected) y el filtro (lowOnly), y que la lista y la ficha salgan de ahi. La validacion la pase al repo (validate / InvalidRound) y se hace antes de guardar en SQLite.
+Sintoma: si tenia G1-02 abierto en la ronda A y actualizaba a la B, la ficha seguia mostrando Recepcion 76 %. Y con la ronda invalida se guardaba igual la bateria de 145 %.
+Prueba 1: abri G1-02 en la ronda A, cambie el simulador a b y actualice. La ficha paso a mostrar Ascensor 22 %. Despues active "Solo bateria baja" y cambio solo la lista, la ficha quedo abierta.
+Prueba 2: con la ronda B cargada puse el simulador en invalida y actualice. Aparecio "Ronda rechazada: AMR-03 informa bateria 145%" y la lista siguio siendo la B. Cerre y abri la app y seguia la B (Copia local).
+Las capturas estan en la carpeta /capturas.
